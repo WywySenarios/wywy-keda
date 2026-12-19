@@ -54,5 +54,6 @@ patches:
 ```
 
 The Application installs KEDA into the `keda` namespace with Argo CD sync-wave `-1` so the operator is reconciled before workloads.
+It enables `ServerSideApply=true` because the KEDA CRDs exceed the client-side apply annotation size limit.
 
 Consumers must allow the KEDA Helm chart source `https://kedacore.github.io/charts` and `apiregistration.k8s.io/APIService` cluster resources in their `AppProject`.
