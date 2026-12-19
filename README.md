@@ -1,19 +1,29 @@
 # wywy-keda
 
-Shared KEDA operator installation for Wywy clusters.
+Shared KEDA operator installation for Wywy clusters and local development.
 
-This repo owns only the KEDA operator Argo CD `Application`.
+This repo owns the KEDA operator installation.
 App repos or their deploy overlays own application-specific `ScaledObject` and `TriggerAuthentication` resources.
 
 ## Layout
 
+- `Makefile` — local Helm installer for development clusters.
 - `k8s/base/keda-application.yaml` — reusable Argo CD `Application` for the `kedacore/keda` Helm chart, release `keda`, namespace `keda`.
 - `k8s/base/kustomization.yaml` — Kustomize base that exposes the Application.
 
 The chart is pinned in `k8s/base/keda-application.yaml` (`targetRevision`).
 Bump the pin there when upgrading KEDA.
+The local installer reads the same pin.
 
-## Usage
+## Local development
+
+From the submodule root:
+
+```sh
+KUBECONFIG=~/.kube/configs/wc make local-install
+```
+
+## Argo CD
 
 Add this repo as a Git submodule from the consumer repo root:
 
